@@ -3,6 +3,11 @@ variable "region" {
   default     = "ap-southeast-1"
 }
 
+variable "profile" {
+  description = "The AWS CLI profile to use for authentication."
+  default     = "admin-master-harry-console"
+}
+
 #############################################################
 # Frontend VPC Variables
 #############################################################
@@ -35,4 +40,19 @@ variable "frontend_private_subnet_cidr" {
 variable "fe_instance_type" {
   description = "Specifies the AWS instance type."
   default     = "t2.micro"
+}
+
+##############################################################
+# Frontend Private Instance 1 Variables 
+##############################################################
+variable "fe_private_instance1_ami_id" {
+  description = "AMI ID for frontend private instance 01."
+  type        = string
+  default     = "ami-006360c8032cea6c9"
+}
+
+variable "fe_private_instance1_ami_owner" {
+  description = "AWS account ID that owns the AMI for frontend private instance 01."
+  type        = string
+  default     = "374549652609"
 }

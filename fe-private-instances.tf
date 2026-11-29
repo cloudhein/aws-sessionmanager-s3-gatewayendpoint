@@ -1,10 +1,10 @@
 data "aws_ami" "fe_private_instance1_ami" {
   # most_recent = true
-  owners = ["967622094243"] # Owned by sai
+  owners = [var.fe_private_instance1_ami_owner]
 
   filter {
     name   = "image-id" # name / image-id
-    values = ["ami-00c36fc30b7def373"]
+    values = [var.fe_private_instance1_ami_id]
   }
 
   filter {
@@ -160,10 +160,10 @@ data "aws_ami" "fe_private_instance3_ami" {
 
 
 resource "aws_instance" "frontend_private_instance03" {
-  ami                  = data.aws_ami.fe_private_instance3_ami.id
-  instance_type        = var.fe_instance_type
-  subnet_id            = aws_subnet.frontend_private_subnet03.id
-  iam_instance_profile = aws_iam_instance_profile.session_manager_profile.name
+  ami                    = data.aws_ami.fe_private_instance3_ami.id
+  instance_type          = var.fe_instance_type
+  subnet_id              = aws_subnet.frontend_private_subnet03.id
+  iam_instance_profile   = aws_iam_instance_profile.session_manager_profile.name
   vpc_security_group_ids = [aws_security_group.session_manager_sg.id]
 
   tags = {
